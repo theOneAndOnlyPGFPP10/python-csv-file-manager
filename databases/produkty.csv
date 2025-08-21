@@ -1,0 +1,32 @@
+produkt_id,nazwa,kategoria,cena_zakupu,cena_sprzedazy,ilosc_magazyn,dostawca,data_dostawy,aktywny
+1001,"Mysz bezprzewodowa",elektronika,25.50,49.99,150,"TechSupply","2024-12-15",tak
+1002,"Laptop Dell XPS",komputery,1899.00,2499.00,25,"ComputerWorld","2024-12-01",tak
+1003,"Ołówek HB",biurowe,0.50,1.25,500,"OfficeMax","2024-11-20",tak
+1004,"Słuchawki Bluetooth",elektronika,45.99,89.99,80,"AudioTech","2024-12-10",tak
+1005,"Zeszyt A4",biurowe,2.50,5.99,300,"PaperPlus","2024-11-25",tak
+1006,"Kabel USB-C",elektronika,3.20,8.99,200,"CableKing","2024-12-05",tak
+1007,"Monitor 24 cali",komputery,850.00,1299.00,15,"DisplayPro","2024-11-30",tak
+1008,"Długopis niebieski",biurowe,1.80,3.99,400,"WritePro","2024-11-22",tak
+1009,"Klawiatura mechaniczna",komputery,120.00,199.99,45,"KeyboardMaster","2024-12-08",tak
+1010,"Pendrive 32GB",elektronika,15.99,29.99,100,"StoragePlus","2024-12-12",tak
+1011,"Lampa biurkowa LED",meble,75.00,149.99,30,"LightHouse","2024-11-28",tak
+1012,"Krzesło biurowe",meble,250.00,399.99,12,"OfficeFurn","2024-12-03",tak
+1013,NULL,elektronika,NULL,49.99,0,"ErrorSupply","2025-01-01",nie
+1014,"Tablet Samsung",komputery,-500.00,899.99,TEKST,"TechWorld","2024-12-20",może
+1015,"Drukarka laserowa",komputery,450.00,NULL,25,NULL,"2024-13-40",tak
+1016,"Mysz gamingowa","kategoria_która_nie_istnieje",89.99,149.99,-10,"GameTech","abcd-ef-gh",tak
+1017,"Webcam HD",elektronika,65.00,99.99,50,"CameraPro","2024-12-18",tak
+1018,"Mikrofon studyjny",,"299.00",599.99,8,"AudioPro","2024-11-29",tak
+1019,"Dysk SSD 1TB",komputery,180.00,349.99,35,"StorageTech","2024-12-14",tak
+1020,"Powerbank 20000mAh",elektronika,55.99,89.99,75,"PowerPlus","2024-12-11",tak
+1021,"Router WiFi 6",sieć,199.00,299.99,20,"NetworkPro","2024-12-06",tak
+1022,"Switch 8-portowy",sieć,89.99,149.99,40,"NetworkHub","2024-12-02",tak
+1023,"Kamera IP",bezpieczeństwo,150.00,249.99,25,"SecureTech","2024-11-27",tak
+1024,"Czujnik ruchu",bezpieczeństwo,45.00,79.99,60,"SafeGuard","2024-12-09",tak
+1025,"Tablet graficzny",kreatywne,299.99,499.99,18,"ArtTech","2024-12-04",tak
+1026,,kreatywne,89.99,159.99,22,"ColorPro","",nie
+1027,"Skaner A4",biurowe,350.00,599.99,15,"ScanTech","2024-12-16",tak
+1028,"Projektor HD",prezentacje,1200.00,1899.99,8,"ProjectPro","2024-11-26",tak
+1029,"Ekran projekcyjny",prezentacje,199.99,349.99,12,"ScreenMax","2024-12-07",tak
+1030,"UPS 1500VA",zasilanie,450.00,699.99,18,"PowerGuard","2024-12-13",tak
+"","",zasilanie,BŁĄD,999.99,NULL,"","INVALID_DATE",NIEPRAWIDŁOWE

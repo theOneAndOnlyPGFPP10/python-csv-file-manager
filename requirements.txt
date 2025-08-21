@@ -1,0 +1,23 @@
+# AWS SDK
+boto3==1.35.9
+s3fs==2024.6.0
+smart_open==7.0.4
+
+# DataFrames i analityka
+pandas==2.2.2
+numpy==1.26.4
+
+# Machine Learning (wymagane przez main.py)
+scikit-learn==1.7.1
+scipy==1.16.1
+
+# Obsługa formatów plików
+fastparquet==2024.2.0
+
+# Big Data (opcjonalne)
+pyspark==3.5.1       # Tylko jeśli potrzebujesz Spark
+
+# Inne narzędzia
+python-dotenv==1.0.1 # Zarządzanie zmiennymi środowiskowymi
+InquirerPy==0.3.4 # Wybór odpowiedzi w terminalu
+colorama==0.4.6
