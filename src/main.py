@@ -12,12 +12,6 @@ import boto3
 
 load_dotenv()
 
-
-# aws_access_key_id=""
-# aws_secret_access_key=""
-# aws_service_region=""
-# aws_bucket_default_name=""
-
 AWS_ACCESS_KEY_ID = os.getenv("aws_access_key_id")
 AWS_SECRET_ACCESS_KEY = os.getenv("aws_secret_access_key")
 AWS_REGION = os.getenv("aws_service_region", "eu-central-1")  # default jak nie ustawisz
@@ -47,9 +41,9 @@ def start_program():
             elif choice == "Test program with mock data":
                 process_csv_data()
             else:
-                print(f"\n{Fore.BLUE}🔧 This function is not yet implemented.{Style.RESET_ALL}")
+                load_aws()
+                # print(f"\n{Fore.BLUE}🔧 This function is not yet implemented.{Style.RESET_ALL}")
                 input("\nPress ENTER to continue...")
-                # load_aws_buckets()
                 
         except KeyboardInterrupt:
             print(f"\n\n{Fore.YELLOW}👋 Program interrupted by user.{Style.RESET_ALL}")
@@ -58,34 +52,81 @@ def start_program():
             print(f"\n{Fore.RED}❌ Unexpected error: {e}{Style.RESET_ALL}")
             input("\nPress ENTER to continue...")
 
-def load_aws_buckets():
-
-
-    while True:
-        try:
-            s3 = boto3.client(
+def load_aws():
+    try:
+        # Sprawdź credentials
+        if not AWS_ACCESS_KEY_ID or not AWS_SECRET_ACCESS_KEY:
+            print("❌ Found no Credentials in .env")
+            return
+            
+        # Połącz z S3
+        s3 = boto3.client(
             "s3",
-            aws_access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
-            aws_secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY"),
-            region_name=os.getenv("AWS_REGION", "eu-central-1")
-            )
+            aws_access_key_id=AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+            region_name=AWS_REGION
+        )
 
-            buckets_list = [bucket["Name"] for bucket in s3.list_buckets()["Buckets"]]
+        choices=["Upload file to one of AWS buckets", "Load file from one of AWS buckets","🔙  Go Back"]
 
-            choices=buckets_list.append("Go Back to Main Menu")
-
-            choice= inquirer.select(
-            message="Which do you want?",
-            choices=choices,
-            default="Go Back to Main Menu"
+        while True:
+            choice=inquirer.select(
+                message="What'd you like to do with AWS?",
+                choices=choices,
+                default=choices[0]
             ).execute()
 
-            if choice=="Go Back to Main Menu":
+            if choice == "🔙  Go Back":
                 return
-            else:
-                print("OK! IT DOES WORK! CREDENTIALS ARE FINE!")
-        except Exception as e:
-            print("❌ Error occured while loading buckets:", e)
+            
+            bucket=choose_bucket(s3)
+
+            if choice == "Upload file to one of AWS buckets":
+                print("Here You should select CSV file from databases and upload it to the bucket of your choice")
+            elif choice == "Load file from one of AWS buckets":
+                print("Here You should select bucket and then choose a file that you are interested in")
+                # show_bucket_files(s3, bucket)
+                    
+            
+
+    except Exception as e:
+        print(f"❌ AWS error: {e}")
+
+def choose_bucket(s3):
+    response = s3.list_buckets()
+    buckets = [bucket["Name"] for bucket in response.get('Buckets', [])]
+
+    if not buckets:
+        print("ℹ️ Found no available buckets in S3")
+        return
+    
+    buckets.append("🔙 Go Back")
+
+    choice = inquirer.select(
+        message="Choose bucket:",
+        choices=buckets
+    ).execute()
+
+    if choice == "🔙 Go Back":
+        return
+    else:
+        print(f"✅ Selected bucket: {choice}")
+        return choice
+
+
+def show_bucket_files(s3, bucket_name):
+    try:
+        response = s3.list_objects_v2(Bucket=bucket_name)
+        
+        if 'Contents' not in response:
+            print(f"ℹ️ Bucket '{bucket_name}' is empty")
+            return
+            
+        files = [obj['Key'] for obj in response['Contents']]
+        print(f"📁 Files in '{bucket_name}': {files}")
+        
+    except Exception as e:
+        print(f"❌ Error bucket files: {e}")
 
 
 def find_csv_files():
@@ -134,7 +175,7 @@ def process_csv_data():
                 print("Searched in: root directory, /databases, /databases/*")
 
                 choice = inquirer.select(
-                message="Co chcesz zrobić?",
+                message="What do you wanna do?",
                 choices=[
                     "Test program with mock data",
                     "Go Back to Main Menu"
@@ -300,6 +341,11 @@ def handle_faulty_rows(df_clean, faulty_rows, output_folder, base_name):
 
             elif choice == "🗑️  Get rid of all faulty rows":
                 print(f"\n{Fore.BLUE}🗑️  Deleting problematic rows...{Style.RESET_ALL}")
+                if os.path.exists("faulty_rows.csv"):
+                  os.remove("faulty_rows.csv")
+                  print("file with faulty rows shold be deleted")
+                else:
+                    print("The file with faulty rows does not exist")
                 print(f"✅ Remaind {len(df_clean)} clean rows")
                 dftk.save_csv(df_clean, f"clean_{base_name}", output_folder)
 
